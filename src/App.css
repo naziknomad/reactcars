@@ -233,3 +233,64 @@ p {
     padding: 24px 24px 0;
   }
 }
+
+.sheet-price {
+  margin-top: 16px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.actions .btn {
+  justify-content: center;
+  padding: 0 10px;
+}
+.btn-ghost {
+  background: #f2f3f5;
+  color: #15171a;
+}
+.btn-wide {
+  width: 100%;
+  justify-content: center;
+  margin-top: 20px;
+}
+.lead-car {
+  margin-top: 4px;
+  color: #6b7178;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.field input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dfe2e6;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.field input:focus {
+  outline: 2px solid #15171a;
+  outline-offset: -1px;
+}
+.field input[aria-invalid="true"] {
+  border-color: #c62828;
+}
+.field small {
+  color: #c62828;
+}
+.lead .actions {
+  margin-top: 20px;
+}
+.lead-done p {
+  margin-top: 8px;
+  color: #4a4f55;
+}
+.nowrap {
+  white-space: nowrap;
+}
