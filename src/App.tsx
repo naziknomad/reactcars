@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { cars, type Car } from "./cars";
+import { cars, type BodyType, type Car } from "./cars";
 import CarImage from "./CarImage";
+import CategoryButton from "./CategoryButton";
 import "./App.css";
 
 const num = new Intl.NumberFormat("ru-RU");
@@ -70,16 +71,35 @@ function CarSheet({ car, onClose }: { car: Car; onClose: () => void }) {
   );
 }
 
+const categories: { id: BodyType | "all"; label: string }[] = [
+  { id: "all", label: "Все" },
+  { id: "suv", label: "Кроссоверы" },
+  { id: "sedan", label: "Седаны" },
+];
+
 export default function App() {
   const [selected, setSelected] = useState<Car | null>(null);
+  const [category, setCategory] = useState<BodyType | "all">("all");
+  const visible = category === "all" ? cars : cars.filter((c) => c.body === category);
   return (
     <>
       <header className="header">
         <span className="logo">Reactcars</span>
         <span className="count">{cars.length} авто в наличии</span>
       </header>
+      <nav className="chips" aria-label="Категории">
+        {categories.map((c) => (
+          <CategoryButton
+            key={c.id}
+            label={c.label}
+            count={c.id === "all" ? cars.length : cars.filter((car) => car.body === c.id).length}
+            active={category === c.id}
+            onClick={() => setCategory(c.id)}
+          />
+        ))}
+      </nav>
       <main className="grid">
-        {cars.map((car) => (
+        {visible.map((car) => (
           <CarCard key={car.id} car={car} onOpen={() => setSelected(car)} />
         ))}
       </main>
