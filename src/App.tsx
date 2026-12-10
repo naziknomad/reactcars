@@ -3,6 +3,7 @@ import { cars, type BodyType, type Car } from "./cars";
 import CarImage from "./CarImage";
 import CategoryButton from "./CategoryButton";
 import LeadForm from "./LeadForm";
+import ThemeToggle from "./ThemeToggle";
 import "./App.css";
 
 const num = new Intl.NumberFormat("ru-RU");
@@ -96,7 +97,10 @@ export default function App() {
     <>
       <header className="header">
         <span className="logo">Reactcars</span>
-        <span className="count">{cars.length} авто в наличии</span>
+        <div className="header-right">
+          <span className="count">{cars.length} авто в наличии</span>
+          <ThemeToggle />
+        </div>
       </header>
       <nav className="chips" aria-label="Категории">
         {categories.map((c) => (
