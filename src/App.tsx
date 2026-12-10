@@ -3,12 +3,8 @@ import { cars, type Car } from "./cars";
 import CarImage from "./CarImage";
 import "./App.css";
 
-const money = new Intl.NumberFormat("ru-RU", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
 const num = new Intl.NumberFormat("ru-RU");
+const money = { format: (v: number) => `${num.format(v)} ₸` };
 
 function CarCard({ car, onOpen }: { car: Car; onOpen: () => void }) {
   return (
