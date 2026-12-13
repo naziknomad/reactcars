@@ -42,6 +42,7 @@ export const cars: Car[] = [
     acceleration: 5.9,
     drive: "Полный",
     mileage: 7_800,
+    isNew: true,
   },
   {
     id: "bmw-7",
@@ -70,5 +71,6 @@ export const cars: Car[] = [
     acceleration: 5.1,
     drive: "Полный",
     mileage: 5_200,
+    isNew: true,
   },
 ];

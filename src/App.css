@@ -69,6 +69,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h2,
+h3,
 p {
   margin: 0;
 }
@@ -103,6 +104,40 @@ p {
   padding: 16px;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.section + .section {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.section-head,
+.empty {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 32px;
+}
+.section-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.section-count {
+  flex: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.empty {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  color: var(--muted);
 }
 
 .card {
@@ -237,6 +272,14 @@ p {
     grid-template-columns: repeat(2, 1fr);
     padding: 24px;
   }
+  .section-head,
+  .empty {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .section-title {
+    font-size: 28px;
+  }
   .overlay {
     align-items: center;
     justify-content: center;
@@ -252,11 +295,25 @@ p {
   }
 }
 
+.filter {
+  margin-top: 16px;
+  padding: 12px 0 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.filter-label {
+  max-width: 1200px;
+  margin: 0 auto 8px;
+  padding: 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
 .chips {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 16px 16px 0;
+  padding: 0 16px;
   max-width: 1200px;
   margin: 0 auto;
   scrollbar-width: none;
@@ -290,8 +347,12 @@ p {
   color: var(--on-accent-muted);
 }
 @media (min-width: 640px) {
+  .filter {
+    margin-top: 24px;
+  }
+  .filter-label,
   .chips {
-    padding: 24px 24px 0;
+    padding: 0 24px;
   }
 }
 

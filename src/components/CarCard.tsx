@@ -11,7 +11,7 @@ export default function CarCard({ car, onOpen }: { car: Car; onOpen: () => void 
       </div>
       <div className="card-body">
         <p className="brand">{car.brand}</p>
-        <h2 className="model">{car.model}</h2>
+        <h3 className="model">{car.model}</h3>
         <ul className="specs">
           <li>{car.power} л.с.</li>
           <li>0–100 за {car.acceleration} с</li>

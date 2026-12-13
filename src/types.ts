@@ -1,4 +1,5 @@
 export type BodyType = "suv" | "sedan";
+export type Category = BodyType | "all";
 
 export interface Car {
   id: string;
@@ -13,6 +14,7 @@ export interface Car {
   acceleration: number;
   drive: string;
   mileage: number;
+  isNew?: boolean;
 }
 
 export interface DayHours {
