@@ -1,4 +1,4 @@
-import type { BodyType } from "./cars";
+import type { BodyType } from "../types";
 
 // Условный силуэт вместо фото: без чужих изображений и авторских прав
 export default function CarImage({ body, color }: { body: BodyType; color: string }) {

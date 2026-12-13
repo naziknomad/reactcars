@@ -1,19 +1,4 @@
-export type BodyType = "suv" | "sedan";
-
-export interface Car {
-  id: string;
-  brand: string;
-  model: string;
-  year: number;
-  price: number;
-  body: BodyType;
-  color: string;
-  engine: string;
-  power: number;
-  acceleration: number;
-  drive: string;
-  mileage: number;
-}
+import type { Car } from "../types";
 
 export const cars: Car[] = [
   {
